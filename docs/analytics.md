@@ -12,10 +12,23 @@ DNS change** — you do NOT move `sissythebutterfly.com` DNS to Cloudflare. It r
 
 ## What it does NOT do (and why)
 
-Cloudflare Web Analytics is **dashboard-only** — there is no programmatic API and **no supported
-custom-event push**. So retailer-click / printable-download / newsletter events are **not** counted
-here. Those clicks are still captured client-side into `window.__sissyEvents` (see the event-sink
-seam in `src/layouts/DefaultLayout.astro`) and left queued on purpose.
+Cloudflare Web Analytics has **no supported custom-event push**. So retailer-click /
+printable-download / newsletter events are **not** counted here. Those clicks are still captured
+client-side into `window.__sissyEvents` (see the event-sink seam in
+`src/layouts/DefaultLayout.astro`) and left queued on purpose.
+
+> 🔴 **CORRECTION 2026-08-12 — "dashboard-only, no programmatic API" was WRONG.** This doc (and
+> `src/config/analytics.ts`) claimed the pageview data could only be read by eye in the dashboard.
+> It cannot be *pushed to*, but it **can be read out**: Web Analytics is the RUM dataset in the
+> Cloudflare **GraphQL Analytics API** — account-scoped `rumPageloadEventsAdaptiveGroups`, filtered
+> by `siteTag`, with dimensions including **`requestPath`, `refererHost`, `refererPath`,
+> `requestHost`, `countryName`, `deviceType`, `date`** and `requestPath_like` for wildcard paths.
+> Needs an API token with **Account Analytics: Read**. The dashboard itself runs on this same API.
+> **Why it matters:** it turns our traffic data from something a human must remember to look at
+> into something an automated loop can consume — which is the whole posture of the program.
+> The custom-event half of the limitation still stands, so **per-printable PDF downloads remain
+> invisible** (a static PDF runs no JS, so the beacon never fires and no RUM row is ever created).
+> Verified against Cloudflare docs + the published GraphQL schema 2026-08-12.
 
 - **CF Web Analytics = traffic truth** (pageviews, referrers, top pages).
 - **KDP dashboard = sales truth** (units, royalties). CF cannot see sales; KDP is authoritative.

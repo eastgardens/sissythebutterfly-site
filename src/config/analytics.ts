@@ -5,9 +5,17 @@
  * PROVIDER = Cloudflare Web Analytics (free, cookieless, no PII, COPPA-friendly). It is a
  * standalone JavaScript beacon — it works on GitHub Pages with no proxy, no DNS change, and no
  * Cloudflare-hosted DNS. It reports automatic PAGEVIEWS + core web-vitals to the Cloudflare
- * dashboard. Cloudflare Web Analytics is DASHBOARD-ONLY: there is no programmatic API and no
- * supported custom-event push, so retailer-click / printable-download events are NOT captured
- * here (see the `window.__sissyEvents` seam in DefaultLayout.astro for the upgrade path).
+ * dashboard. There is no supported custom-event PUSH, so retailer-click / printable-download
+ * events are NOT captured here (see the `window.__sissyEvents` seam in DefaultLayout.astro).
+ *
+ * 🔴 CORRECTION 2026-08-12: this block used to say "DASHBOARD-ONLY: there is no programmatic API".
+ * That was WRONG, and it shaped the plan — a whole attribution option was scoped around it. The
+ * pageview data IS readable programmatically: Web Analytics is the RUM dataset in Cloudflare's
+ * GraphQL Analytics API (account-scoped `rumPageloadEventsAdaptiveGroups`, filtered by `siteTag`,
+ * dimensions incl. `requestPath` / `refererHost` / `date`; token needs Account Analytics: Read).
+ * The dashboard is built on that same API. Only the custom-event PUSH direction is unsupported —
+ * so per-printable PDF downloads stay invisible (a static PDF runs no JS => no beacon => no row).
+ * See docs/analytics.md for the full correction.
  *
  * The KDP (Kindle Direct Publishing) dashboard remains the SALES TRUTH — CF gives traffic, KDP
  * gives royalties/units. Precise first-party events await a self-hosted sink (see below).
