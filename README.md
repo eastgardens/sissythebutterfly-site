@@ -1,4 +1,4 @@
-> **Content notice:** the Sissy the Butterfly characters, artwork, printables and text are all rights reserved and are NOT covered by the MIT `LICENSE`, which applies only to the starter code. See [NOTICE.md](NOTICE.md).
+> **Content notice:** the Sissy the Butterfly characters, artwork, printables and text are copyright (c) 2026 Jen Logsdon, all rights reserved, and are NOT covered by the MIT `LICENSE`, which applies only to the starter code. See [NOTICE.md](NOTICE.md).
 
 # Accessible Astro Starter
 
