@@ -1,3 +1,5 @@
+> **Content notice:** the Sissy the Butterfly characters, artwork, printables and text are all rights reserved and are NOT covered by the MIT `LICENSE`, which applies only to the starter code. See [NOTICE.md](NOTICE.md).
+
 # Accessible Astro Starter
 
 <img width="1200" height="627" alt="social-preview-image" src="https://github.com/user-attachments/assets/bcd886fb-dd70-4a81-ac73-e138f3ce8d35" />
